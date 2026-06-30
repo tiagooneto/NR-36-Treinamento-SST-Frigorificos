@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NR-36 | Treinamento Imersivo em SST para Frigoríficos</title>
+    
+    <!-- Meta Tags -->
+    <meta name="description" content="Treinamento em Segurança e Saúde do Trabalho para frigoríficos baseado na NR-36 com simulação em Realidade Virtual e metodologias ativas." />
+    <meta property="og:title" content="NR-36 | Treinamento Imersivo em SST" />
+    <meta property="og:description" content="Capacitação inovadora para prevenção de riscos na linha de abate e desossa." />
+    <meta property="og:type" content="website" />
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+    
+    <!-- Fontes e Ícones -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- CSS Principal -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- ============================================================
+    NAVEGAÇÃO
+    ============================================================ -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon"><i class="fas fa-shield-alt"></i></span>
+                <span class="logo-text">NR-36<span class="logo-highlight">SST</span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#inicio" class="nav-link active">Início</a></li>
+                <li><a href="#problema" class="nav-link">O Problema</a></li>
+                <li><a href="#solucao" class="nav-link">Solução</a></li>
+                <li><a href="#modulos" class="nav-link">Módulos</a></li>
+                <li><a href="#metodologia" class="nav-link">Metodologia</a></li>
+                <li><a href="#beneficios" class="nav-link">Benefícios</a></li>
+                <li><a href="#roi" class="nav-link">Simulador</a></li>
+                <li><a href="#tecnologia" class="nav-link">Tecnologia</a></li>
+                <li><a href="#equipe" class="nav-link">Equipe</a></li>
+                <li><a href="#proposta" class="nav-link btn-nav">Proposta</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+    HERO - COM VÍDEO EM LOOP E MUDO (LIMPO)
+    ============================================================ -->
+    <section class="hero" id="inicio">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i>
+                    Baseado na NR-36 · Portaria MTE nº 555/2013
+                </div>
+                <h1 class="hero-title">
+                    Segurança que vai além da<br />
+                    <span class="gradient-text">planilha</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Aumente a retenção do aprendizado em até 4x e reduza custos 
+                    com afastamentos na linha de abate através de simulações 
+                    realistas em Realidade Virtual.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#proposta" class="btn btn-primary">
+                        <i class="fas fa-file-pdf"></i> Solicitar Proposta
+                    </a>
+                    <a href="#modulos" class="btn btn-outline">
+                        <i class="fas fa-play-circle"></i> Conhecer o Treinamento
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">12h</span>
+                        <span class="stat-label">Carga Horária</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">6</span>
+                        <span class="stat-label">Módulos</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">20</span>
+                        <span class="stat-label">Alunos por Turma</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-video-wrapper">
+                    <div class="video-container">
+                        <video 
+                            id="heroVideo"
+                            loop
+                            muted
+                            autoplay
+                            playsinline
+                            preload="auto"
+                            poster="assets/img/thumbnail.jpg"
+                        >
+                            <source src="Assets/Worker_holding_knife_processing_…_202606301830.mp4" type="video/mp4">
+                            <div class="video-fallback">
+                                <i class="fas fa-video"></i>
+                                <p>Seu navegador não suporta vídeos HTML5.</p>
+                                <a href="Assets/Worker_holding_knife_processing_…_202606301830.mp4" download>Baixar vídeo</a>
+                            </div>
+                        </video>
+                        
+                        <button class="video-play-btn" id="videoPlayBtn" aria-label="Reproduzir/Pausar vídeo">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        
+                        <div class="video-loading" id="videoLoading">
+                            <div class="spinner"></div>
+                            <span>Carregando simulação...</span>
+                        </div>
+                        
+                        <div class="video-overlay"></div>
+                    </div>
+                    <div class="video-caption">
+                        <i class="fas fa-vr-cardboard"></i>
+                        <span>Simulação "Caça aos Riscos" em Realidade Virtual</span>
+                        <span class="video-duration" id="videoDuration">
+                            <i class="far fa-clock"></i> 
+                            <span id="durationText">00:00</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-wave">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H0Z" fill="#f8fafc" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    PROBLEMA
+    ============================================================ -->
+    <section class="problema" id="problema">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">O Problema</span>
+                <h2 class="section-title">Um setor que <span class="gradient-text">precisa de atenção</span></h2>
+                <p class="section-subtitle">
+                    A indústria frigorífica brasileira enfrenta desafios críticos 
+                    em segurança do trabalho.
+                </p>
+            </div>
+            <div class="problema-grid">
+                <div class="problema-card glass">
+                    <div class="problema-icon">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <h3>Cortes e Lacerações</h3>
+                    <p>Uso constante de instrumentos perfurocortantes (facas, serras) na linha de abate e desossa.</p>
+                </div>
+                <div class="problema-card glass">
+                    <div class="problema-icon">
+                        <i class="fas fa-user-injured"></i>
+                    </div>
+                    <h3>LER/DORT</h3>
+                    <p>Lesões por esforços repetitivos e distúrbios osteomusculares causados pelo ritmo intenso da linha.</p>
+                </div>
+                <div class="problema-card glass">
+                    <div class="problema-icon">
+                        <i class="fas fa-snowflake"></i>
+                    </div>
+                    <h3>Exposição ao Frio</h3>
+                    <p>Trabalho em câmaras frias e salas de desossa climatizadas, com temperaturas abaixo de 12°C.</p>
+                </div>
+                <div class="problema-card glass">
+                    <div class="problema-icon">
+                        <i class="fas fa-biohazard"></i>
+                    </div>
+                    <h3>Riscos Biológicos</h3>
+                    <p>Contato direto com sangue, vísceras e fluidos corporais durante o processamento.</p>
+                </div>
+            </div>
+            <div class="problema-stats glass">
+                <div class="stat-highlight">
+                    <span class="stat-highlight-number">+35%</span>
+                    <span class="stat-highlight-label">
+                        dos afastamentos no setor são causados por<br />
+                        <strong>LER/DORT e cortes</strong>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    SOLUÇÃO
+    ============================================================ -->
+    <section class="solucao" id="solucao">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Nossa Solução</span>
+                <h2 class="section-title">Treinamento que <span class="gradient-text">transforma</span></h2>
+                <p class="section-subtitle">
+                    Uma capacitação completa, alinhada à NR-36, que combina teoria, 
+                    prática e tecnologia imersiva.
+                </p>
+            </div>
+            <div class="solucao-grid">
+                <div class="solucao-card glass">
+                    <div class="solucao-card-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Conteúdo Técnico Objetivo</h3>
+                    <p>Base teórica sólida, direto ao ponto e ligada à rotina real da linha de abate e desossa.</p>
+                </div>
+                <div class="solucao-card glass">
+                    <div class="solucao-card-icon">
+                        <i class="fas fa-vr-cardboard"></i>
+                    </div>
+                    <h3>Simulação Imersiva</h3>
+                    <p>Realidade Virtual e Aumentada para vivenciar situações de risco em ambiente controlado e seguro.</p>
+                </div>
+                <div class="solucao-card glass">
+                    <div class="solucao-card-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Gamificação</h3>
+                    <p>Dinâmica "Caça aos Riscos" que engaja os participantes e reforça o aprendizado pela experiência.</p>
+                </div>
+                <div class="solucao-card glass">
+                    <div class="solucao-card-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h3>Avaliação de Aprendizagem</h3>
+                    <p>Questionário com 5 questões objetivas para mensurar a retenção do conteúdo e gerar subsídios.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    MÓDULOS
+    ============================================================ -->
+    <section class="modulos" id="modulos">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Conteúdo Programático</span>
+                <h2 class="section-title">6 Módulos · <span class="gradient-text">12 horas</span></h2>
+                <p class="section-subtitle">
+                    Distribuição equilibrada entre teoria, prática e simulação imersiva.
+                </p>
+            </div>
+            <div class="modulos-timeline">
+                <div class="modulo-item">
+                    <div class="modulo-number">01</div>
+                    <div class="modulo-content glass">
+                        <h3>Apresentação da NR-36</h3>
+                        <p>Objetivo, abrangência e responsabilidades da norma.</p>
+                        <span class="modulo-hours"><i class="far fa-clock"></i> 1h</span>
+                    </div>
+                </div>
+                <div class="modulo-item">
+                    <div class="modulo-number">02</div>
+                    <div class="modulo-content glass">
+                        <h3>Riscos Mecânicos</h3>
+                        <p>Uso seguro de instrumentos cortantes, máquinas e prevenção de quedas.</p>
+                        <span class="modulo-hours"><i class="far fa-clock"></i> 2h</span>
+                    </div>
+                </div>
+                <div class="modulo-item">
+                    <div class="modulo-number">03</div>
+                    <div class="modulo-content glass">
+                        <h3>Riscos Ergonômicos</h3>
+                        <p>Pausas psicofisiológicas, rodízio de função e prevenção de LER/DORT.</p>
+                        <span class="modulo-hours"><i class="far fa-clock"></i> 2h</span>
+                    </div>
+                </div>
+                <div class="modulo-item">
+                    <div class="modulo-number">04</div>
+                    <div class="modulo-content glass">
+                        <h3>Riscos Físicos e Biológicos</h3>
+                        <p>Controle da exposição ao frio, ruído e agentes biológicos.</p>
+                        <span class="modulo-hours"><i class="far fa-clock"></i> 2h</span>
+                    </div>
+                </div>
+                <div class="modulo-item">
+                    <div class="modulo-number">05</div>
+                    <div class="modulo-content glass">
+                        <h3>Uso Correto de EPIs</h3>
+                        <p>Demonstração prática e ajuste de equipamentos específicos do setor.</p>
+                        <span class="modulo-hours"><i class="far fa-clock"></i> 2h</span>
+                    </div>
+                </div>
+                <div class="modulo-item">
+                    <div class="modulo-number">06</div>
+                    <div class="modulo-content glass">
+                        <h3>Simulação Imersiva + Avaliação</h3>
+                        <p>Vivência gamificada com RV/RA e aplicação do questionário final.</p>
+                        <span class="modulo-hours"><i class="far fa-clock"></i> 3h</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    METODOLOGIA
+    ============================================================ -->
+    <section class="metodologia" id="metodologia">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Metodologia</span>
+                <h2 class="section-title">Aprendizagem <span class="gradient-text">ativa e imersiva</span></h2>
+                <p class="section-subtitle">
+                    Métodos que colocam o trabalhador no centro do processo de aprendizado.
+                </p>
+            </div>
+            <div class="metodologia-grid">
+                <div class="metodologia-step glass">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Conteúdo Expositivo Curto</h3>
+                        <p>Base teórica objetiva, ligada à rotina real da linha de abate.</p>
+                    </div>
+                </div>
+                <div class="metodologia-step glass">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Estudo de Caso e Oficina</h3>
+                        <p>Discussão de situações reais e prática guiada com EPI.</p>
+                    </div>
+                </div>
+                <div class="metodologia-step glass">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Simulação RV/RA Gamificada</h3>
+                        <p>Vivência imersiva de cenários de risco em ambiente seguro.</p>
+                    </div>
+                </div>
+                <div class="metodologia-step glass">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Avaliação de Aprendizagem</h3>
+                        <p>Questionário final para medir a retenção do conteúdo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    BENEFÍCIOS
+    ============================================================ -->
+    <section class="beneficios" id="beneficios">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Retorno sobre o Investimento</span>
+                <h2 class="section-title">Benefícios <span class="gradient-text">mensuráveis</span></h2>
+                <p class="section-subtitle">
+                    Resultados que vão além do cumprimento da norma.
+                </p>
+            </div>
+            <div class="beneficios-grid">
+                <div class="beneficio-card glass">
+                    <div class="beneficio-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Redução de Acidentes</h3>
+                    <p>Diminuição de cortes, lesões e afastamentos na linha de produção.</p>
+                </div>
+                <div class="beneficio-card glass">
+                    <div class="beneficio-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Impacto no FAP</h3>
+                    <p>Redução do Fator Acidentário de Prevenção e dos custos previdenciários.</p>
+                </div>
+                <div class="beneficio-card glass">
+                    <div class="beneficio-icon">
+                        <i class="fas fa-shield-virus"></i>
+                    </div>
+                    <h3>Cultura de Segurança</h3>
+                    <p>Conscientização duradoura sobre riscos e uso correto de EPI.</p>
+                </div>
+                <div class="beneficio-card glass">
+                    <div class="beneficio-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3>Economia Operacional</h3>
+                    <p>Sem paralisação da produção ou desperdício de insumos durante o treinamento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+SIMULADOR DE ROI - VERSÃO COMERCIAL
+============================================================ -->
+<section class="roi-simulator" id="roi">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">💰 Simulador Financeiro</span>
+            <h2 class="section-title">Quanto sua empresa pode <span class="gradient-text">economizar?</span></h2>
+            <p class="section-subtitle">
+                Descubra em quanto tempo você recupera seu investimento e quanto sua empresa ganha.
+            </p>
+        </div>
+        
+        <div class="roi-card glass">
+            <div class="roi-content">
+                <!-- Slider -->
+                <div class="roi-input">
+                    <div class="roi-input-header">
+                        <label for="funcionariosSlider">
+                            <i class="fas fa-users"></i>
+                            Funcionários na linha de abate
+                        </label>
+                        <span class="roi-input-value" id="funcionariosValue">100</span>
+                    </div>
+                    <div class="slider-container">
+                        <input 
+                            type="range" 
+                            id="funcionariosSlider" 
+                            min="5" 
+                            max="1000" 
+                            value="100" 
+                            step="5"
+                        />
+                        <div class="slider-labels">
+                            <span>5</span>
+                            <span>100</span>
+                            <span>500</span>
+                            <span>1.000+</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cards de Resultado -->
+                <div class="roi-results-grid">
+                    <!-- Card 1: Investimento -->
+                    <div class="roi-result-card">
+                        <div class="roi-result-icon">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <div class="roi-result-content">
+                            <span class="roi-result-label">Seu investimento</span>
+                            <span class="roi-result-value" id="investimentoTotal">R$ 17.000</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 2: Economia Anual -->
+                    <div class="roi-result-card highlight">
+                        <div class="roi-result-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <div class="roi-result-content">
+                            <span class="roi-result-label">Economia anual</span>
+                            <span class="roi-result-value gradient-text" id="economiaEstimada">R$ 22.500</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 3: Payback -->
+                    <div class="roi-result-card">
+                        <div class="roi-result-icon">
+                            <i class="fas fa-hourglass-half"></i>
+                        </div>
+                        <div class="roi-result-content">
+                            <span class="roi-result-label">Tempo para recuperar</span>
+                            <span class="roi-result-value" id="paybackMeses">9 meses</span>
+                            <span class="roi-result-badge success">✅ Excelente</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 4: ROI -->
+                    <div class="roi-result-card">
+                        <div class="roi-result-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="roi-result-content">
+                            <span class="roi-result-label">Retorno em 1 ano</span>
+                            <span class="roi-result-value" id="roiPercentual">32%</span>
+                            <span class="roi-result-badge success">📈 ROI Positivo</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Barra de Payback Visual -->
+                <div class="roi-payback-visual">
+                    <div class="payback-header">
+                        <span class="payback-title">
+                            <i class="fas fa-flag-checkered"></i>
+                            Você recupera seu investimento em
+                        </span>
+                        <span class="payback-time" id="paybackDestaque">9 meses</span>
+                    </div>
+                    <div class="payback-track">
+                        <div class="payback-progress" id="paybackProgress" style="width: 75%;"></div>
+                        <div class="payback-marker" style="left: 75%;">
+                            <span class="marker-dot"></span>
+                            <span class="marker-label" id="markerLabel">9 meses</span>
+                        </div>
+                    </div>
+                    <div class="payback-scale">
+                        <span>0</span>
+                        <span>6 meses</span>
+                        <span>12 meses</span>
+                        <span>18 meses</span>
+                        <span>24 meses</span>
+                    </div>
+                </div>
+                
+                <!-- Tabela de Faixas -->
+                <div class="roi-faixas">
+                    <h4>📊 Precificação por faixa</h4>
+                    <div class="faixas-grid">
+                        <div class="faixa-item">
+                            <span class="faixa-badge micro">Micro</span>
+                            <span class="faixa-detalhe">1-20 func.</span>
+                            <span class="faixa-preco">R$ 200/pessoa</span>
+                            <span class="faixa-payback">⏱️ 11 meses</span>
+                        </div>
+                        <div class="faixa-item">
+                            <span class="faixa-badge pequeno">Pequeno</span>
+                            <span class="faixa-detalhe">21-50 func.</span>
+                            <span class="faixa-preco">R$ 190/pessoa</span>
+                            <span class="faixa-payback">⏱️ 10 meses</span>
+                        </div>
+                        <div class="faixa-item">
+                            <span class="faixa-badge medio">Médio</span>
+                            <span class="faixa-detalhe">51-100 func.</span>
+                            <span class="faixa-preco">R$ 170/pessoa</span>
+                            <span class="faixa-payback">⏱️ 9 meses</span>
+                        </div>
+                        <div class="faixa-item">
+                            <span class="faixa-badge grande">Grande</span>
+                            <span class="faixa-detalhe">101-200 func.</span>
+                            <span class="faixa-preco">R$ 150/pessoa</span>
+                            <span class="faixa-payback">⏱️ 8 meses</span>
+                        </div>
+                        <div class="faixa-item">
+                            <span class="faixa-badge enterprise">Enterprise</span>
+                            <span class="faixa-detalhe">201-500 func.</span>
+                            <span class="faixa-preco">R$ 130/pessoa</span>
+                            <span class="faixa-payback">⏱️ 7 meses</span>
+                        </div>
+                        <div class="faixa-item">
+                            <span class="faixa-badge megacorp">Megacorp</span>
+                            <span class="faixa-detalhe">501+ func.</span>
+                            <span class="faixa-preco">R$ 110/pessoa</span>
+                            <span class="faixa-payback">⏱️ 6 meses</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="roi-note">
+                    <i class="fas fa-info-circle"></i>
+                    <span>
+                        <strong>Como calculamos:</strong> Consideramos o custo médio de R$ 5.000 por afastamento, 
+                        taxa de 15% ao ano e redução de 30% nos acidentes com o treinamento. 
+                        <strong>Quanto mais funcionários, menor o payback!</strong>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- ============================================================
+    TECNOLOGIA
+    ============================================================ -->
+    <section class="tecnologia" id="tecnologia">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Stack Tecnológica</span>
+                <h2 class="section-title">Tecnologia de <span class="gradient-text">ponta</span></h2>
+                <p class="section-subtitle">
+                    Ferramentas e plataformas que tornam nossa solução imersiva e escalável.
+                </p>
+            </div>
+            <div class="tecnologia-grid">
+                <div class="tecnologia-card glass">
+                    <div class="tecnologia-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h3>Unity 3D</h3>
+                    <p>Motor gráfico para desenvolvimento de ambientes 3D realistas da linha de abate e desossa.</p>
+                </div>
+                <div class="tecnologia-card glass">
+                    <div class="tecnologia-icon">
+                        <i class="fas fa-vr-cardboard"></i>
+                    </div>
+                    <h3>Meta Quest 3</h3>
+                    <p>Dispositivos de Realidade Virtual para imersão total dos trabalhadores nos cenários de risco.</p>
+                </div>
+                <div class="tecnologia-card glass">
+                    <div class="tecnologia-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>WebXR</h3>
+                    <p>Tecnologia para experiências de Realidade Aumentada diretamente no navegador, sem instalação.</p>
+                </div>
+                <div class="tecnologia-card glass">
+                    <div class="tecnologia-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3>Aprender3 (Moodle)</h3>
+                    <p>Plataforma EAD da UnB para gestão de conteúdo, fóruns e acompanhamento do aprendizado.</p>
+                </div>
+            </div>
+            <div class="tecnologia-parceiros">
+                <span class="parceiro-label">Parcerias Acadêmicas</span>
+                <div class="parceiros-logos">
+                    <span class="parceiro-item"><i class="fas fa-university"></i> FT/UnB</span>
+                    <span class="parceiro-item"><i class="fas fa-laptop-code"></i> CIC/UnB</span>
+                    <span class="parceiro-item"><i class="fas fa-paint-brush"></i> DIN/UnB</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    PROPOSTA COMERCIAL
+    ============================================================ -->
+    <section class="proposta" id="proposta">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Proposta Comercial</span>
+                <h2 class="section-title">Investimento que <span class="gradient-text">vale a pena</span></h2>
+                <p class="section-subtitle">
+                    Precificação por funcionário com payback escalonado
+                </p>
+            </div>
+            
+            <!-- Tabela de Preços -->
+            <div class="proposta-tabela glass">
+                <div class="tabela-header">
+                    <span>Faixa</span>
+                    <span>Funcionários</span>
+                    <span>Preço/Pessoa</span>
+                    <span>Investimento</span>
+                    <span>Payback</span>
+                    <span>ROI 1 Ano</span>
+                </div>
+                <div class="tabela-row">
+                    <span><span class="faixa-badge micro">Micro</span></span>
+                    <span>1-20</span>
+                    <span>R$ 250</span>
+                    <span>R$ 5.000</span>
+                    <span>13 meses</span>
+                    <span style="color: #e74c3c;">-10%</span>
+                </div>
+                <div class="tabela-row">
+                    <span><span class="faixa-badge pequeno">Pequeno</span></span>
+                    <span>21-50</span>
+                    <span>R$ 225</span>
+                    <span>R$ 11.250</span>
+                    <span>12 meses</span>
+                    <span style="color: #f39c12;">0%</span>
+                </div>
+                <div class="tabela-row">
+                    <span><span class="faixa-badge medio">Médio</span></span>
+                    <span>51-100</span>
+                    <span>R$ 200</span>
+                    <span>R$ 20.000</span>
+                    <span>11 meses</span>
+                    <span style="color: #2ecc71;">13%</span>
+                </div>
+                <div class="tabela-row">
+                    <span><span class="faixa-badge grande">Grande</span></span>
+                    <span>101-200</span>
+                    <span>R$ 180</span>
+                    <span>R$ 36.000</span>
+                    <span>10 meses</span>
+                    <span style="color: #2ecc71;">25%</span>
+                </div>
+                <div class="tabela-row">
+                    <span><span class="faixa-badge enterprise">Enterprise</span></span>
+                    <span>201-500</span>
+                    <span>R$ 160</span>
+                    <span>R$ 80.000</span>
+                    <span>9 meses</span>
+                    <span style="color: #2ecc71;">41%</span>
+                </div>
+                <div class="tabela-row">
+                    <span><span class="faixa-badge megacorp">Megacorp</span></span>
+                    <span>501+</span>
+                    <span>R$ 150</span>
+                    <span>R$ 75.000+</span>
+                    <span>8 meses</span>
+                    <span style="color: #2ecc71;">50%</span>
+                </div>
+            </div>
+            
+            <div class="proposta-payment glass">
+                <h4>Condições de Pagamento</h4>
+                <p><strong>40%</strong> no aceite da proposta (assinatura do contrato)</p>
+                <p><strong>60%</strong> em até 15 dias após a conclusão do treinamento</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    EQUIPE
+    ============================================================ -->
+    <section class="equipe" id="equipe">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Quem Somos</span>
+                <h2 class="section-title">Equipe <span class="gradient-text">Especializada</span></h2>
+                <p class="section-subtitle">
+                    Alunos da Faculdade de Tecnologia da UnB, Departamento de Engenharia de Produção.
+                </p>
+            </div>
+            <div class="equipe-grid">
+                <div class="membro-card glass">
+                    <div class="membro-avatar">
+                        <img src="https://ui-avatars.com/api/?name=Magno+Gomes&background=0f2b4a&color=e67e22&size=128&bold=true" alt="Magno Gomes" />
+                    </div>
+                    <h4>Magno Gomes Sousa</h4>
+                    <span class="membro-matricula">200031031</span>
+                </div>
+                <div class="membro-card glass">
+                    <div class="membro-avatar">
+                        <img src="https://ui-avatars.com/api/?name=Tiago+Alves&background=0f2b4a&color=e67e22&size=128&bold=true" alt="Tiago Alves" />
+                    </div>
+                    <h4>Tiago Alves dos Santos Neto</h4>
+                    <span class="membro-matricula">202014762</span>
+                </div>
+                <div class="membro-card glass">
+                    <div class="membro-avatar">
+                        <img src="https://ui-avatars.com/api/?name=Joao+Paulo&background=0f2b4a&color=e67e22&size=128&bold=true" alt="João Paulo" />
+                    </div>
+                    <h4>João Paulo Ananias de Almeida</h4>
+                    <span class="membro-matricula">231013396</span>
+                </div>
+                <div class="membro-card glass">
+                    <div class="membro-avatar">
+                        <img src="https://ui-avatars.com/api/?name=Victor+Emanuel&background=0f2b4a&color=e67e22&size=128&bold=true" alt="Victor Emanuel" />
+                    </div>
+                    <h4>Victor Emanuel Ribeiro Aguiar</h4>
+                    <span class="membro-matricula">241034587</span>
+                </div>
+                <div class="membro-card glass">
+                    <div class="membro-avatar">
+                        <img src="https://ui-avatars.com/api/?name=Rodrigo+Meira&background=0f2b4a&color=e67e22&size=128&bold=true" alt="Rodrigo Meira" />
+                    </div>
+                    <h4>Rodrigo Meira Soares</h4>
+                    <span class="membro-matricula">222035859</span>
+                </div>
+            </div>
+            <div class="equipe-footer glass">
+                <p>
+                    <i class="fas fa-university"></i>
+                    Faculdade de Tecnologia — Departamento de Engenharia de Produção (FT/DEP/UnB)
+                </p>
+                <p>
+                    <i class="fas fa-calendar-alt"></i>
+                    Higiene e Segurança no Trabalho · 01/2026
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    RODAPÉ
+    ============================================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="logo-icon"><i class="fas fa-shield-alt"></i></span>
+                    <span class="logo-text">NR-36<span class="logo-highlight">SST</span></span>
+                    <p>Treinamento em Segurança e Saúde do Trabalho para a indústria frigorífica.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Documentos</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-file-pdf"></i> Relatório de Factibilidade</a></li>
+                        <li><a href="#"><i class="fas fa-file-pdf"></i> Proposta Comercial</a></li>
+                        <li><a href="#"><i class="fas fa-file-pdf"></i> Referencial Teórico</a></li>
+                        <li><a href="#"><i class="fas fa-file-pdf"></i> Questionário de Avaliação</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#problema">O Problema</a></li>
+                        <li><a href="#solucao">Solução</a></li>
+                        <li><a href="#modulos">Módulos</a></li>
+                        <li><a href="#tecnologia">Tecnologia</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 · NR-36 SST · Todos os direitos reservados.</p>
+                <p class="footer-unb">Universidade de Brasília — FT/DEP</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+    SCROLL TO TOP
+    ============================================================ -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- ============================================================
+    SCRIPTS
+    ============================================================ -->
+    <script src="script.js"></script>
+</body>
+</html>
